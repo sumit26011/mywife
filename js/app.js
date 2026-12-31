@@ -7,7 +7,7 @@
 
   // Easy permanent file paths inside assets/ folder
   const MEDIA_CONFIG = {
-    videoSrc: 'assets/our-video.mp4#t=0.5',
+    videoSrc: 'assets/our-video.mp4#t=2',
     voiceSrc: 'assets/voice-recording.wav',
     bgMusicSrc: 'assets/bg-music.mp3'
   };
@@ -200,6 +200,7 @@
 
   let videoReady = false;
   let videoEndedFlag = false;
+  let videoNeedsResetFromPreview = true;
 
   function applyVideoAspect() {
     if (!videoEl.videoWidth || !videoEl.videoHeight) return;
@@ -257,6 +258,10 @@
     if (!videoReady) return;
     if (videoEl.paused || videoEl.ended) {
       videoEndedFlag = false;
+      if (videoNeedsResetFromPreview) {
+        videoNeedsResetFromPreview = false;
+        videoEl.currentTime = 0;
+      }
       videoEl.play().catch(() => {});
     } else {
       videoEl.pause();
@@ -314,6 +319,7 @@
 
   videoProgressWrap.addEventListener('click', (e) => {
     if (!videoEl.duration) return;
+    videoNeedsResetFromPreview = false;
     const rect = videoProgressWrap.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     videoEl.currentTime = ratio * videoEl.duration;
