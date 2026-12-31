@@ -266,15 +266,19 @@ code {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.1rem, 5.4vw, 3.85rem);
-  line-height: 1.14;
+  line-height: 1.18;
   letter-spacing: -0.01em;
   margin-bottom: 28px;
+  color: #fff3f7;
+  text-shadow: 0 8px 32px rgba(201, 38, 78, 0.36);
+  position: relative;
+}
+
+.welcome-title__text {
   background: linear-gradient(125deg, #fff5f8 0%, #f8c6d5 38%, #fae3ad 72%, #fff5f8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 8px 26px rgba(201, 38, 78, 0.28));
-  position: relative;
 }
 
 .welcome-card {
