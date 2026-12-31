@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#240714" />
+  <title>For My Madhu, My Cutipie — Happy New Year 2027 ❤️</title>
+  <meta name="description" content="A heartfelt New Year 2027 surprise website dedicated to Madhu (Cutipie) — made with unconditional love, admiration, and respect." />
+
+  <!-- Custom Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b0816'/%3E%3Cpath d='M32 50C32 50 12 37 12 24C12 18 17 13.5 22.8 13.5C26.5 13.5 29.8 15.5 32 18.7C34.2 15.5 37.5 13.5 41.2 13.5C47 13.5 52 18 52 24C52 37 32 50 32 50Z' fill='%23e03a65' stroke='%23e6c27a' stroke-width='1.8'/%3E%3C/svg%3E" />
+
+  <!-- Editorial & Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Floating Canvas (Stars, Hearts, Rose Petals, Sparkles) -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--rose" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--lavender" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--gold" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Background Music Audio Element (Tum Se Hi) -->
+  <audio id="bg-music-audio" src="assets/bg-music.mp3" preload="auto" loop></audio>
+
+  <!-- Hidden File Inputs for Easy Live Media Replacement -->
+  <input id="upload-video-input" type="file" accept="video/*" hidden />
+  <input id="upload-voice-input" type="file" accept="audio/*" hidden />
+  <input id="upload-bg-input" type="file" accept="audio/*" hidden />
+
+  <!-- =========================================================
+       OPENING WELCOME SCREEN
+       ========================================================= -->
+  <section id="welcome-screen" class="welcome-screen" role="dialog" aria-modal="true" aria-label="Welcome surprise for Madhu">
+    <div class="welcome-screen__backdrop"></div>
+    <div class="welcome-screen__rings" aria-hidden="true">
+      <span class="ring ring--1"></span>
+      <span class="ring ring--2"></span>
+      <span class="ring ring--3"></span>
+    </div>
+
+    <div class="welcome-content">
+      <div class="welcome-eyebrow">
+        <span class="ornament-line"></span>
+        <span>New Year 2027 • A Love Letter</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <h1 class="welcome-title">
+        To My Forever Favourite Person <span class="heart-beat" aria-hidden="true">❤️</span>
+      </h1>
+
+      <div class="welcome-card">
+        <p class="welcome-greeting">Hey Madhu, My Cutipie! <span class="pulse-soft">💗</span></p>
+        <p class="welcome-body">
+          I made something special for you. Every word, every little detail and every moment on this website is dedicated to you.
+        </p>
+        <p class="welcome-body welcome-body--closing">
+          Because you deserve more than ordinary words. You deserve to feel how special you truly are.
+        </p>
+      </div>
+
+      <button id="open-world-btn" class="btn-magic" type="button">
+        <span class="btn-magic__shimmer" aria-hidden="true"></span>
+        <span class="btn-magic__label">Open Your Little World ❤️</span>
+      </button>
+
+      <p class="welcome-hint">Best experienced with sound on ✨</p>
+    </div>
+  </section>
+
+  <!-- Curtain Reveal Effect when entering -->
+  <div id="portal-transition" class="portal-transition" aria-hidden="true">
+    <div class="portal-transition__bloom"></div>
+  </div>
+
+  <!-- =========================================================
+       PERSISTENT TOP BAR & MUSIC CONTROL
+       ========================================================= -->
+  <header id="site-header" class="site-header" aria-label="Site navigation and music controls">
+    <a href="#inspiration" class="brand-mark" aria-label="For Madhu">
+      <svg class="brand-mark__heart" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+      <span>Madhu <small>&amp; Forever</small></span>
+    </a>
+
+    <div class="header-actions">
+      <!-- Music Toggle Pill -->
+      <button id="music-toggle-btn" class="music-pill" type="button" aria-pressed="false" aria-label="Toggle background romantic music">
+        <span class="music-pill__eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span id="music-toggle-label" class="music-pill__label">Music Off</span>
+      </button>
+
+      <!-- Discreet Media Setup Drawer Trigger -->
+      <button id="open-media-drawer-btn" class="icon-pill" type="button" title="Customize personal video, voice &amp; music" aria-label="Customize media files">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Chapter Menu Toggle -->
+      <button id="mobile-nav-btn" class="icon-pill mobile-only" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open chapter menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Autoplay Fallback Banner (shown only if browser blocks autoplay) -->
+  <div id="autoplay-prompt" class="autoplay-prompt" hidden>
+    <button id="autoplay-play-btn" class="btn-autoplay" type="button">
+      <span>Play Our Music ❤️</span>
+    </button>
+  </div>
+
+  <!-- Live Sync Toast Notification -->
+  <div id="sync-toast" class="sync-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Desktop Chapter Progress Rail -->
+  <nav class="chapter-rail" aria-label="Love story chapters">
+    <a href="#inspiration" class="chapter-dot is-active" data-chapter="inspiration" data-label="My Inspiration"><span></span></a>
+    <a href="#shayari" class="chapter-dot" data-chapter="shayari" data-label="Special Shayari"><span></span></a>
+    <a href="#special" class="chapter-dot" data-chapter="special" data-label="Why You're Special"><span></span></a>
+    <a href="#video" class="chapter-dot" data-chapter="video" data-label="Our Video"><span></span></a>
+    <a href="#voice" class="chapter-dot" data-chapter="voice" data-label="Listen to My Heart"><span></span></a>
+    <a href="#little-things" class="chapter-dot" data-chapter="little-things" data-label="Your Little Things"><span></span></a>
+    <a href="#new-year" class="chapter-dot" data-chapter="new-year" data-label="New Year 2027"><span></span></a>
+    <a href="#beauty" class="chapter-dot" data-chapter="beauty" data-label="Beyond Words"><span></span></a>
+    <a href="#promise" class="chapter-dot" data-chapter="promise" data-label="Forever Promise"><span></span></a>
+    <a href="#secret" class="chapter-dot" data-chapter="secret" data-label="Final Surprise"><span></span></a>
+  </nav>
+
+  <!-- Mobile Chapter Drawer -->
+  <div id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-panel__inner">
+      <div class="mobile-nav-panel__head">
+        <span>Chapters of Us</span>
+        <button id="mobile-nav-close" class="icon-close" type="button" aria-label="Close chapter menu">&times;</button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#inspiration"><span>01</span> My Inspiration</a>
+        <a href="#shayari"><span>02</span> Special Shayari</a>
+        <a href="#special"><span>03</span> Why You're Special</a>
+        <a href="#video"><span>04</span> Our Video</a>
+        <a href="#voice"><span>05</span> Listen to My Heart</a>
+        <a href="#little-things"><span>06</span> Your Little Things</a>
+        <a href="#new-year"><span>07</span> Happy New Year 2027</a>
+        <a href="#beauty"><span>08</span> Beauty Beyond Words</a>
+        <a href="#promise"><span>09</span> My Forever Promise</a>
+        <a href="#secret"><span>10</span> Secret Message 💌</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN STORY EXPERIENCE
+       ========================================================= -->
+  <main id="main-story" class="main-story">
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 1: MY INSPIRATION – MY STRONGEST GIRL
+         ───────────────────────────────────────────────────── -->
+    <section id="inspiration" class="chapter chapter--inspiration">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter I</span>
+          <p class="chapter-script">My Inspiration</p>
+          <h2 class="chapter-title">My Strongest Girl</h2>
+          <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="inspiration-layout">
+          <div class="inspiration-emblem reveal" aria-hidden="true">
+            <div class="emblem-halo"></div>
+            <svg viewBox="0 0 220 220" class="emblem-svg">
+              <defs>
+                <linearGradient id="emblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0c4"/>
+                  <stop offset="50%" stop-color="#e3b660"/>
+                  <stop offset="100%" stop-color="#b57a4a"/>
+                </linearGradient>
+                <radialGradient id="emblemCore" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#ff9ab8" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#c92d5a" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#4e0e25" stop-opacity="0.3"/>
+                </radialGradient>
+              </defs>
+              <circle cx="110" cy="110" r="96" fill="none" stroke="url(#emblemGold)" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.65"/>
+              <circle cx="110" cy="110" r="78" fill="none" stroke="url(#emblemGold)" stroke-width="0.7" opacity="0.45"/>
+              <circle cx="110" cy="110" r="64" fill="url(#emblemCore)"/>
+              <!-- Crown motif symbolizing her strength & grace -->
+              <path d="M76 92 L85 68 L100 84 L110 62 L120 84 L135 68 L144 92 Z" fill="url(#emblemGold)" opacity="0.92"/>
+              <circle cx="110" cy="58" r="3" fill="#fff4d6"/>
+              <circle cx="85" cy="65" r="2.2" fill="#ffd9e5"/>
+              <circle cx="135" cy="65" r="2.2" fill="#ffd9e5"/>
+              <!-- Radiant Heart -->
+              <path d="M110 156 C110 156 76 134 76 112.5 C76 102.5 84 95 93.2 95 C99.2 95 104.8 98.2 110 104.2 C115.2 98.2 120.8 95 126.8 95 C136 95 144 102.5 144 112.5 C144 134 110 156 110 156 Z" fill="#f7c8d6" opacity="0.92"/>
+            </svg>
+            <div class="emblem-caption">
+              <span>Courage</span>
+              <span>•</span>
+              <span>Grace</span>
+              <span>•</span>
+              <span>Fire</span>
+            </div>
+          </div>
+
+          <article class="letter-glass reveal">
+            <p class="lead-line">
+              Madhu, you are not just my wife. You are my inspiration, my motivation and one of the biggest reasons I believe in becoming a better person.
+            </p>
+            <p>
+              I absolutely love how strong you are. Your courage, your boldness, your attitude and the way you handle things make me admire you more every single day.
+            </p>
+            <p>
+              You have a beautiful way of being strong while still having the most loving heart.
+            </p>
+            <p class="highlight-quote">
+              Never underestimate yourself, because I see so much greatness in you.
+            </p>
+            <p class="signature-line">
+              I am proud of you, and I will always be cheering for you.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 2: A SPECIAL SHAYARI FOR MY MADHU
+         ───────────────────────────────────────────────────── -->
+    <section id="shayari" class="chapter chapter--shayari">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter II</span>
+          <p class="chapter-script">Dil Ki Baat</p>
+          <h2 class="chapter-title">A Special Shayari for My Madhu</h2>
+          <div class="gold-divider" aria-hidden="true"><span>❦</span></div>
+        </div>
+
+        <div class="shayari-stage reveal">
+          <span class="shayari-corner shayari-corner--tl" aria-hidden="true"></span>
+          <span class="shayari-corner shayari-corner--tr" aria-hidden="true"></span>
+          <span class="shayari-corner shayari-corner--bl" aria-hidden="true"></span>
+          <span class="shayari-corner shayari-corner--br" aria-hidden="true"></span>
+
+          <div class="shayari-couplets" lang="hi">
+            <p class="couplet" style="--delay: 0.1s">
+              <span>तेरे अंदाज़ में एक अलग सी बात है,</span>
+              <span>तेरी हिम्मत ही तेरी सबसे बड़ी पहचान है।</span>
+            </p>
+            <p class="couplet" style="--delay: 0.35s">
+              <span>तेरा एटीट्यूड भी लाजवाब लगता है,</span>
+              <span>तेरे दिल का प्यार हर अंदाज़ से खास लगता है।</span>
+            </p>
+            <p class="couplet" style="--delay: 0.6s">
+              <span>कभी निडर, कभी नटखट, कभी प्यार की मिसाल,</span>
+              <span>मेरी Madhu तू है सबसे अनमोल कमाल।</span>
+            </p>
+            <p class="couplet couplet--final" style="--delay: 0.85s">
+              <span>तेरी मुस्कान से रोशन मेरी हर शाम रहे,</span>
+              <span>तेरे चेहरे पर हमेशा खुशियों का नाम रहे। <span class="inline-heart">❤️</span></span>
+            </p>
+          </div>
+
+          <!-- Glowing Animated Heart Below Shayari -->
+          <div class="glowing-heart-wrap" aria-hidden="true">
+            <div class="heart-ripple heart-ripple--1"></div>
+            <div class="heart-ripple heart-ripple--2"></div>
+            <div class="heart-ripple heart-ripple--3"></div>
+            <svg class="glowing-heart-svg" viewBox="0 0 120 110">
+              <defs>
+                <radialGradient id="glowHeartGrad" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffd1df"/>
+                  <stop offset="35%" stop-color="#ff4778"/>
+                  <stop offset="80%" stop-color="#b81743"/>
+                  <stop offset="100%" stop-color="#690a25"/>
+                </radialGradient>
+              </defs>
+              <path d="M60 98 C60 98 10 66 10 34 C10 18.5 22.5 7 37 7 C46.8 7 55.2 12.2 60 20.4 C64.8 12.2 73.2 7 83 7 C97.5 7 110 18.5 110 34 C110 66 60 98 60 98 Z" fill="url(#glowHeartGrad)" stroke="#f6d992" stroke-width="1.4" stroke-opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 3: WHY YOU ARE SO SPECIAL TO ME
+         ───────────────────────────────────────────────────── -->
+    <section id="special" class="chapter chapter--special">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter III</span>
+          <p class="chapter-script">Endless Admiration</p>
+          <h2 class="chapter-title">Why You Are So Special To Me</h2>
+          <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="reasons-grid">
+          <article class="reason-card reveal" style="--card-delay: 0.04s">
+            <span class="reason-card__num">01</span>
+            <span class="reason-card__icon" aria-hidden="true">🔥</span>
+            <p class="reason-card__text">Your strength inspires me.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.08s">
+            <span class="reason-card__num">02</span>
+            <span class="reason-card__icon" aria-hidden="true">👑</span>
+            <p class="reason-card__text">Your boldness makes me admire you.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.12s">
+            <span class="reason-card__num">03</span>
+            <span class="reason-card__icon" aria-hidden="true">✨</span>
+            <p class="reason-card__text">Your attitude makes you uniquely you.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.16s">
+            <span class="reason-card__num">04</span>
+            <span class="reason-card__icon" aria-hidden="true">🌸</span>
+            <p class="reason-card__text">Your loving nature makes everything beautiful.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.2s">
+            <span class="reason-card__num">05</span>
+            <span class="reason-card__icon" aria-hidden="true">☀️</span>
+            <p class="reason-card__text">Your smile makes my day better.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.24s">
+            <span class="reason-card__num">06</span>
+            <span class="reason-card__icon" aria-hidden="true">💎</span>
+            <p class="reason-card__text">Your beauty is beyond words.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.28s">
+            <span class="reason-card__num">07</span>
+            <span class="reason-card__icon" aria-hidden="true">🌙</span>
+            <p class="reason-card__text">Your presence makes my life more meaningful.</p>
+          </article>
+          <article class="reason-card reveal" style="--card-delay: 0.32s">
+            <span class="reason-card__num">08</span>
+            <span class="reason-card__icon" aria-hidden="true">❤️</span>
+            <p class="reason-card__text">You are my favourite person, always.</p>
+          </article>
+        </div>
+
+        <p class="reasons-closing reveal">
+          “I don't need a thousand reasons to love you. Just being <span>YOU</span> is enough.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 4: OUR SPECIAL MEMORIES – MY VIDEO
+         ───────────────────────────────────────────────────── -->
+    <section id="video" class="chapter chapter--video">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter IV</span>
+          <p class="chapter-script">Our Special Memories</p>
+          <h2 class="chapter-title">A Little Piece of My Heart, Made Just for You <span aria-hidden="true">🎬❤️</span></h2>
+          <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="video-frame-shell reveal">
+          <div class="video-frame-glow" aria-hidden="true"></div>
+          <div class="video-frame">
+            <video id="personal-video" class="personal-video" src="assets/our-video.mp4#t=0.5" playsinline preload="metadata"></video>
+
+            <!-- Romantic Placeholder Overlay (visible only if video is missing) -->
+            <div id="video-placeholder" class="media-placeholder" hidden>
+              <div class="media-placeholder__aurora" aria-hidden="true"></div>
+              <div class="media-placeholder__content">
+                <div class="media-placeholder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="4"></rect>
+                    <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+                  </svg>
+                </div>
+                <p class="media-placeholder__title">Personal Video Placeholder</p>
+                <p class="media-placeholder__desc">
+                  Place your clip at <code>assets/our-video.mp4</code> or pick it directly below to preview with automatic music sync.
+                </p>
+                <div class="media-placeholder__actions">
+                  <button id="video-upload-btn" class="btn-outline-gold" type="button">Upload Your Video 🎬</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Big Center Play Button when video is ready & paused -->
+            <button id="video-center-play" class="video-center-play" type="button" aria-label="Play video" hidden>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+
+            <!-- Custom Elegant Controls Bar -->
+            <div id="video-controls" class="video-controls" hidden>
+              <button id="video-play-btn" class="ctrl-btn" type="button" aria-label="Play or pause video">
+                <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+              </button>
+
+              <span id="video-current-time" class="ctrl-time">0:00</span>
+
+              <div id="video-progress-wrap" class="ctrl-progress" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="ctrl-progress__track">
+                  <div id="video-progress-fill" class="ctrl-progress__fill"></div>
+                </div>
+              </div>
+
+              <span id="video-duration" class="ctrl-time">0:00</span>
+
+              <button id="video-mute-btn" class="ctrl-btn" type="button" aria-label="Mute or unmute video">
+                <svg class="icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+                <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              </button>
+
+              <button id="video-fs-btn" class="ctrl-btn" type="button" aria-label="Toggle fullscreen">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+
+              <button id="video-replace-btn" class="ctrl-btn ctrl-btn--subtle" type="button" title="Replace video file" aria-label="Replace video file">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <figcaption class="media-caption">
+            “This little video carries feelings that sometimes words cannot explain. I made it with love, just for you, Madhu.”
+          </figcaption>
+          <p class="sync-note">
+            <span class="sync-note__dot" aria-hidden="true"></span>
+            Background music automatically pauses while the video plays, resumes on manual pause, and restarts from the beginning when the video ends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 5: LISTEN TO MY HEART – MY VOICE RECORDING
+         ───────────────────────────────────────────────────── -->
+    <section id="voice" class="chapter chapter--voice">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter V</span>
+          <p class="chapter-script">Listen To My Heart</p>
+          <h2 class="chapter-title">Close Your Eyes and Listen to My Heart <span aria-hidden="true">🎧</span></h2>
+          <div class="gold-divider" aria-hidden="true"><span>♪</span></div>
+        </div>
+
+        <div class="voice-sanctuary reveal">
+          <div class="voice-sanctuary__bg" aria-hidden="true"></div>
+          <audio id="voice-audio" src="assets/voice-recording.wav" preload="metadata"></audio>
+
+          <p class="voice-intro">
+            These are not just words. This is my heart speaking to the person who means so much to me.
+          </p>
+
+          <!-- Romantic Sound-Wave Visualization -->
+          <div id="voice-wave" class="voice-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Audio Player Controls -->
+          <div class="voice-player">
+            <button id="voice-play-btn" class="voice-play-btn" type="button" aria-label="Play voice recording">
+              <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+
+            <div class="voice-track-col">
+              <div class="voice-track-meta">
+                <span id="voice-status-text" class="voice-status-text">My Heart Speaking to You ❤️</span>
+                <span class="voice-times"><span id="voice-current-time">0:00</span> / <span id="voice-duration">0:00</span></span>
+              </div>
+              <div id="voice-progress-wrap" class="voice-progress" role="slider" aria-label="Voice recording progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="voice-progress__track">
+                  <div id="voice-progress-fill" class="voice-progress__fill"></div>
+                  <div id="voice-progress-thumb" class="voice-progress__thumb"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Sync Note (Upload/Replace lives cleanly in Customize Media drawer) -->
+          <p class="voice-placeholder-hint" id="voice-placeholder-hint">
+            <span class="sync-note__dot" aria-hidden="true" style="display:inline-block;margin-right:6px;vertical-align:middle;"></span>
+            Background music automatically pauses while you listen, resumes on manual pause, and restarts from the beginning when it finishes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 6: I LOVE ALL YOUR LITTLE THINGS
+         ───────────────────────────────────────────────────── -->
+    <section id="little-things" class="chapter chapter--little">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter VI</span>
+          <p class="chapter-script">Every Little Emotion</p>
+          <h2 class="chapter-title">I Love All Your Little Things</h2>
+          <div class="gold-divider" aria-hidden="true"><span>♥</span></div>
+        </div>
+
+        <div class="little-wrap reveal">
+          <p class="little-opening">Do you know what I love?</p>
+
+          <div class="little-chips">
+            <div class="little-chip" style="--tilt: -2deg;">
+              <span class="chip-heart" aria-hidden="true">💗</span>
+              <p>I love your <em>naraz hona</em>.</p>
+            </div>
+            <div class="little-chip" style="--tilt: 1.8deg;">
+              <span class="chip-heart" aria-hidden="true">🔥</span>
+              <p>I love your <em>gussa hona</em>.</p>
+            </div>
+            <div class="little-chip" style="--tilt: -1.4deg;">
+              <span class="chip-heart" aria-hidden="true">😌</span>
+              <p>I love your cute little attitude.</p>
+            </div>
+            <div class="little-chip" style="--tilt: 2deg;">
+              <span class="chip-heart" aria-hidden="true">🥺</span>
+              <p>I love when you become stubborn.</p>
+            </div>
+            <div class="little-chip little-chip--hero" style="--tilt: 0deg;">
+              <span class="chip-heart" aria-hidden="true">❤️</span>
+              <p>And most importantly, I love <em>manana you</em> after you get upset.</p>
+            </div>
+          </div>
+
+          <div class="little-message">
+            <p>Because every little emotion of yours is precious to me.</p>
+            <p>
+              I don't want you to stop being yourself. I want to understand you, respect you, make you smile and love every version of you.
+            </p>
+            <p class="little-nokjhok">
+              Even our little <span>nok-jhoks</span> are special memories to me.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 7: NEW YEAR 2027 SPECIAL WISHES
+         ───────────────────────────────────────────────────── -->
+    <section id="new-year" class="chapter chapter--newyear">
+      <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+      <div class="container newyear-content">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge chapter-badge--gold">Chapter VII • Celebration</span>
+          <p class="chapter-script chapter-script--gold">Welcome 2027</p>
+          <h2 class="chapter-title chapter-title--gold">Happy New Year 2027, My Madhu! <span aria-hidden="true">🎆❤️</span></h2>
+          <div class="gold-divider" aria-hidden="true"><span>✨</span></div>
+        </div>
+
+        <!-- Countdown-Style Animated Clock to 2027 (gracefully becomes 2027 Celebration!) -->
+        <div class="countdown-stage reveal">
+          <p id="countdown-label" class="countdown-label">Counting down to our magical 2027</p>
+          <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+            <div class="countdown-box">
+              <span id="cd-days" class="countdown-val">00</span>
+              <span class="countdown-unit">Days</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span id="cd-hours" class="countdown-val">00</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span id="cd-minutes" class="countdown-val">00</span>
+              <span class="countdown-unit">Minutes</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-box">
+              <span id="cd-seconds" class="countdown-val">00</span>
+              <span class="countdown-unit">Seconds</span>
+            </div>
+          </div>
+
+          <div id="year-badge-2027" class="year-badge-2027" hidden>
+            <span class="year-digit">2</span>
+            <span class="year-digit">0</span>
+            <span class="year-digit">2</span>
+            <span class="year-digit">7</span>
+          </div>
+
+          <button id="launch-fireworks-btn" class="btn-outline-gold btn-fireworks" type="button">
+            Launch Golden Fireworks 🎆
+          </button>
+        </div>
+
+        <article class="newyear-letter reveal">
+          <p class="lead-line">
+            My Cutipie, as we welcome 2027, I wish you endless happiness, good health, success, peace and countless reasons to smile.
+          </p>
+          <p>May every dream in your heart come closer to reality.</p>
+          <p>May you always remain as strong, bold, beautiful and loving as you are.</p>
+          <p>I hope this year brings you everything your heart deserves.</p>
+          <p>
+            And through every new day, every challenge and every beautiful moment, I want you to know that you are deeply loved and appreciated.
+          </p>
+          <p class="newyear-signoff">Happy New Year, My Wife! <span>❤️</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 8: YOUR BEAUTY IS BEYOND WORDS
+         ───────────────────────────────────────────────────── -->
+    <section id="beauty" class="chapter chapter--beauty">
+      <div class="beauty-aurora" aria-hidden="true"></div>
+      <div class="container beauty-content reveal">
+        <span class="chapter-badge">Chapter VIII</span>
+        <p class="chapter-script">Ethereal &amp; Timeless</p>
+        <h2 class="beauty-title">Your Beauty Is Beyond Words</h2>
+        <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+
+        <div class="beauty-lines">
+          <p class="beauty-line">
+            How can I describe your beauty when even the most beautiful words feel incomplete?
+          </p>
+          <p class="beauty-line beauty-line--glow">
+            Your beauty is out of this world, Madhu.
+          </p>
+          <p class="beauty-line">
+            But what makes you truly extraordinary is not just your appearance. It's your heart, your strength, your kindness, your confidence and the beautiful person you are.
+          </p>
+          <p class="beauty-line beauty-line--closing">
+            You are beautiful in ways that words could never fully explain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 9: MY FOREVER PROMISE
+         ───────────────────────────────────────────────────── -->
+    <section id="promise" class="chapter chapter--promise">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge">Chapter IX</span>
+          <p class="chapter-script">Always &amp; Everyday</p>
+          <h2 class="chapter-title">My Forever Promise</h2>
+          <div class="gold-divider" aria-hidden="true"><span>∞</span></div>
+        </div>
+
+        <article class="promise-card reveal">
+          <div class="promise-seal" aria-hidden="true">💍</div>
+          <p class="promise-line">I cannot promise that every day will be perfect.</p>
+          <p class="promise-line">
+            But I promise to keep learning, understanding, respecting and supporting you.
+          </p>
+          <p class="promise-line">
+            I want to celebrate your achievements, stand beside you during difficult moments and never let you forget how valuable you are.
+          </p>
+          <p class="promise-line promise-line--highlight">
+            I don't just want to love you in beautiful moments. I want to choose you through all the ordinary moments too.
+          </p>
+          <p class="promise-line promise-line--end">
+            You are my wife, my inspiration and my favourite person.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         CHAPTER 10: THE FINAL SECRET MESSAGE (3D ENVELOPE)
+         ───────────────────────────────────────────────────── -->
+    <section id="secret" class="chapter chapter--secret">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-badge chapter-badge--gold">Final Chapter</span>
+          <p class="chapter-script">Sealed With Love</p>
+          <h2 class="chapter-title">The Final Secret Message</h2>
+          <div class="gold-divider" aria-hidden="true"><span>💌</span></div>
+        </div>
+
+        <div class="envelope-experience reveal">
+          <div id="envelope-stage" class="envelope-stage">
+            <div class="envelope" aria-hidden="false">
+              <div class="envelope__glow"></div>
+              <div class="envelope__back"></div>
+              <div class="envelope__side envelope__side--left"></div>
+              <div class="envelope__side envelope__side--right"></div>
+              <div class="envelope__bottom"></div>
+              <div class="envelope__flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <span>M</span>
+              </div>
+              <div class="envelope__peek">
+                <span>For Madhu</span>
+                <small>With All My Love ❤️</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="envelope-cta-wrap">
+            <button id="open-envelope-btn" class="btn-magic btn-magic--large" type="button">
+              <span class="btn-magic__shimmer" aria-hidden="true"></span>
+              <span class="btn-magic__label">Open Your Last Surprise 💌</span>
+            </button>
+          </div>
+
+          <!-- Revealed Love Letter Parchment -->
+          <article id="secret-letter" class="secret-letter" aria-hidden="true">
+            <div class="secret-letter__ornament" aria-hidden="true">✦ ❦ ✦</div>
+            <h3 class="secret-letter__salutation">My Dearest Madhu, My Cutipie <span>❤️</span></h3>
+
+            <div class="secret-letter__body">
+              <p>There are millions of people in this world, but you hold a place in my heart that nobody else could ever replace.</p>
+              <p>You are special to me in ways I cannot completely express.</p>
+              <p>I love your strength, your boldness, your attitude, your loving heart, your smile and even those little moments when you get angry with me.</p>
+              <p>I love making you smile, I love understanding you, and I love being the person who gets to share life's beautiful moments with you.</p>
+              <p>You are not just someone I love. You are someone I deeply respect, admire and feel blessed to have as my wife.</p>
+              <p>And one thing I want you to remember forever:</p>
+              <p class="secret-letter__vow">
+                <strong>I will always be your husband, your supporter, your admirer and the person who wants to see you happy and successful.</strong>
+              </p>
+              <p>No matter how many New Years come and go, my wish will remain the same: to see you happy, to see you shine and to keep making beautiful memories together.</p>
+              <p class="secret-letter__iloveyou">I LOVE YOU SO MUCH, MADHU! ❤️</p>
+            </div>
+
+            <div class="secret-letter__signature">
+              <p>Forever yours,</p>
+              <p class="sig-name">Your Husband. 💍</p>
+            </div>
+
+            <div class="secret-letter__actions">
+              <button id="heart-shower-btn" class="btn-outline-gold" type="button">Send a Shower of Love ❤️</button>
+              <button id="refold-envelope-btn" class="btn-ghost-soft" type="button">Fold Back Envelope</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-heart" aria-hidden="true">❤️</div>
+    <p class="footer-title">Made With All My Love ❤️</p>
+    <p class="footer-sub">Dedicated to Madhu (Cutipie) • Happy New Year 2027</p>
+    <div class="footer-links">
+      <a href="#inspiration">Back to Top ↑</a>
+      <span aria-hidden="true">•</span>
+      <button id="footer-media-btn" class="footer-text-btn" type="button">Customize Media</button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DISCREET MEDIA CUSTOMIZATION DRAWER (For Husband's Setup)
+       ========================================================= -->
+  <div id="media-drawer" class="media-drawer" role="dialog" aria-modal="true" aria-labelledby="media-drawer-title" hidden>
+    <div id="media-drawer-backdrop" class="media-drawer__backdrop"></div>
+    <div class="media-drawer__panel">
+      <div class="media-drawer__head">
+        <div>
+          <p class="media-drawer__eyebrow">Easy Personalization</p>
+          <h3 id="media-drawer-title">Your Personal Media</h3>
+        </div>
+        <button id="close-media-drawer-btn" class="icon-close" type="button" aria-label="Close media drawer">&times;</button>
+      </div>
+
+      <p class="media-drawer__desc">
+        Preview your personal files instantly right here, or save them permanently into the <code>assets/</code> folder before sending this surprise to Madhu.
+      </p>
+
+      <div class="media-slot">
+        <div>
+          <strong>Personal Video</strong>
+          <span id="drawer-video-status">Ready • <code>assets/our-video.mp4</code> (Forever Us 2027)</span>
+        </div>
+        <button id="drawer-video-btn" class="btn-outline-gold btn-sm" type="button">Replace Video</button>
+      </div>
+
+      <div class="media-slot">
+        <div>
+          <strong>Voice Recording</strong>
+          <span id="drawer-voice-status">Ready • <code>assets/voice-recording.wav</code></span>
+        </div>
+        <button id="drawer-voice-btn" class="btn-outline-gold btn-sm" type="button">Replace Audio</button>
+      </div>
+
+      <div class="media-slot">
+        <div>
+          <strong>Background Song</strong>
+          <span id="drawer-bg-status">Ready • <code>assets/bg-music.mp3</code> (Tum Se Hi)</span>
+        </div>
+        <button id="drawer-bg-btn" class="btn-outline-gold btn-sm" type="button">Replace Song</button>
+      </div>
+
+      <div class="media-drawer__rules">
+        <p><strong>Built-in Smart Audio Sync:</strong></p>
+        <ul>
+          <li>Video or voice plays → background music pauses cleanly.</li>
+          <li>Video or voice finishes → background music restarts from the beginning.</li>
+          <li>Manual pause → background music resumes (if toggle is ON).</li>
+          <li>No two audio tracks ever play at the same time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio-controller.js"></script>
+  <script src="js/canvas-effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
